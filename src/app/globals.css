@@ -1,26 +1,73 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-medical-teal: #0f766e;
+  --color-medical-bg: #f5f6f8;
+  --color-medical-white: #ffffff;
+
+  --shadow-soft-neumorph: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
+  --shadow-soft-neumorph-inset: inset 8px 8px 16px #d1d9e6, inset -8px -8px 16px #ffffff;
+
+  --radius-medical: 24px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #f5f6f8;
+    --foreground: #1e293b;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: 'Inter', sans-serif;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .card-neumorph {
+    @apply bg-medical-white shadow-soft-neumorph rounded-medical border border-white/20;
+  }
+
+  .btn-medical {
+    @apply px-6 py-3 bg-medical-teal text-white rounded-full font-semibold transition-all shadow-md active:scale-95 hover:scale-[1.03] hover:shadow-lg will-change-transform;
+  }
+
+  .glass-card {
+    @apply bg-white/40 backdrop-blur-md border border-white/40 shadow-lg rounded-medical;
+  }
+
+  .animate-step-in {
+    animation: step-in 0.5s ease-out forwards;
+  }
+
+  @keyframes step-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0f766e;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0d5a54;
 }
